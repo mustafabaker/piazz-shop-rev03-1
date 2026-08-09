@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | بيتزا دلوني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..900&family=Space+Grotesk:wght@300..700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #C4501A;
+            --red-light: #D4622A;
+            --green: #3D7A5F;
+            --green-light: #4A9472;
+            --off-white: #F8F6F2;
+            --off-white-deep: #EEEAE4;
+            --ink: #1A1714;
+            --ink-soft: #2A2622;
+            --ash: #6B6560;
+            --ash-light: #9A948E;
+
+            --font-display: 'Fraunces', 'Noto Naskh Arabic', serif;
+            --font-body: 'Space Grotesk', 'Noto Naskh Arabic', sans-serif;
+            --font-arabic: 'Noto Naskh Arabic', serif;
+
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+            --space-12: 48px; --space-16: 64px;
+
+            --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-pill: 100px;
+            --transition: 300ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--off-white);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(26, 23, 20, 0.06);
+            padding: var(--space-4) var(--space-6);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+        .nav-links { display: flex; gap: var(--space-6); }
+        .nav-links a {
+            font-size: 0.875rem; font-weight: 500; color: var(--ash);
+            text-decoration: none; transition: color var(--transition);
+        }
+        .nav-links a:hover { color: var(--red); }
+
+        /* Hero */
+        .hero {
+            padding: calc(var(--space-20) + 60px) var(--space-6) var(--space-10);
+            max-width: 1200px; margin: 0 auto;
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem; font-weight: 500; color: var(--ash);
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: var(--space-4);
+            display: flex; align-items: center; gap: var(--space-3);
+        }
+        .hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--green); }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: var(--space-4); word-wrap: break-word; overflow-wrap: break-word; }
+        .hero h1 span { color: var(--red); }
+
+        /* Story */
+        .story { padding: 0 0 var(--space-16); max-width: 1200px; margin: 0 auto; }
+        .story-text { font-size: 1.125rem; line-height: 1.8; color: var(--ink-soft); margin-bottom: var(--space-5); max-width: 800px; }
+
+        /* Values */
+        .values {
+            background: var(--ink); color: var(--off-white);
+            padding: var(--space-10) var(--space-6); border-radius: var(--radius-lg);
+            max-width: 1200px; margin: 0 auto var(--space-10);
+        }
+        .values .section-title { color: var(--off-white); border-bottom-color: var(--green); }
+        .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+        .value { padding: var(--space-5); border: 1px solid rgba(248, 246, 242, 0.1); border-radius: var(--radius-lg); text-align: center; }
+        .value-icon { font-size: 1.5rem; margin-bottom: var(--space-2); }
+        .value-title { font-size: 1rem; font-weight: 700; margin-bottom: var(--space-1); }
+        .value-desc { font-size: 0.8125rem; color: var(--ash-light); }
+
+        /* Hours & Info */
+        .info-section {
+            display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8);
+            max-width: 1200px; margin: 0 auto var(--space-10);
+        }
+        .hours-list { list-style: none; }
+        .hours-item {
+            display: flex; justify-content: space-between; padding: var(--space-3) 0;
+            border-bottom: 1px solid rgba(26, 23, 20, 0.08); font-size: 0.9375rem;
+        }
+        .hours-item .time { color: var(--ash); font-size: 0.875rem; }
+        .info-block { background: var(--off-white-deep); padding: var(--space-6); border-radius: var(--radius-lg); }
+        .info-row {
+            display: flex; justify-content: space-between; padding: var(--space-3) 0;
+            border-bottom: 1px solid rgba(26, 23, 20, 0.08); font-size: 0.9375rem;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-label { color: var(--ash); }
+        .info-value { font-weight: 600; }
+
+        /* Section Title */
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-5);
+            padding-bottom: var(--space-3); border-bottom: 2px solid var(--green);
+            display: inline-block;
+        }
+
+        /* CTA */
+        .cta { text-align: center; padding: var(--space-10) var(--space-6); max-width: 1200px; margin: 0 auto; }
+        .cta h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: var(--space-3); }
+        .cta p { color: var(--ash); margin-bottom: var(--space-6); }
+        .btn {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+            transition: all var(--transition); cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--red); color: white; }
+        .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(196, 80, 26, 0.3); }
+
+        /* Footer */
+        .footer {
+            background: var(--ink); color: var(--off-white);
+            padding: var(--space-10) var(--space-6); margin-top: var(--space-10);
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-8); }
+        .footer-brand { font-size: 1.125rem; font-weight: 700; }
+        .footer-tagline { font-size: 0.8125rem; color: var(--ash-light); margin-top: var(--space-2); line-height: 1.6; }
+        .footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ash-light); margin-bottom: var(--space-3); }
+        .footer-col a, .footer-col p { display: block; font-size: 0.8125rem; color: rgba(248, 246, 242, 0.7); margin-bottom: var(--space-2); text-decoration: none; }
+        .footer-col a:hover { color: var(--green); }
+        .footer-bottom { padding-top: var(--space-6); border-top: 1px solid rgba(248, 246, 242, 0.1); font-size: 0.75rem; color: var(--ash-light); text-align: center; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .values-grid { grid-template-columns: 1fr 1fr; }
+            .info-section { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">🍕 بيتزا دلوني</a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="menu.html">القائمة</a>
+                <a href="about.html">من نحن</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-eyebrow">حكايتنا</div>
+            <h1>ليش <span>دلوني</span>؟</h1>
+        </section>
+
+        <section class="story">
+            <p class="story-text">بيتزا دلوني بدأت من حب حقيقي للبيتزا — مو بس نبيع بيتزا، نعيشها. كل عجينة نعجنها بيدينا كل يوم، وكل بيتزا تطلع من فرن حجري يعطيها نكهة ما تقدر تحصلها في أي مكان ثاني.</p>
+            <p class="story-text">نحن في حي الأُمّراء الجديدة في مكة المكرمة، وعملاؤنا صاروا أصدقاء. التقييم ٤٫٦ من ٥ نجوم من ٩٠ تقييم على قوقل — مو بس أرقام، هذي قصص ناس حبّت طعمنا.</p>
+            <p class="story-text">نستخدم جبن حقيقي، دجاج طازج، وصلصات نعملها في المطبخ. ما نستخدم أشياء جاهزة — لأن البيتزا الحقيقية تبدأ من المكونات الحقيقية.</p>
+        </section>
+
+        <section class="values">
+            <div class="section-title">اللي نؤمن فيه</div>
+            <div class="values-grid">
+                <div class="value">
+                    <div class="value-icon">🔥</div>
+                    <div class="value-title">فرن حجري</div>
+                    <p class="value-desc">بيتزا مخبوزة في فرن حجري يعطيها الطعم الحقيقي</p>
+                </div>
+                <div class="value">
+                    <div class="value-icon">🫒</div>
+                    <div class="value-title">مكونات طازجة</div>
+                    <p class="value-desc">جبن حقيقي، دجاج طازج، وصلصات نعملها كل يوم</p>
+                </div>
+                <div class="value">
+                    <div class="value-icon">🤲</div>
+                    <div class="value-title">عجينة يدوية</div>
+                    <p class="value-desc">كل عجينة نعجنها بيدينا — مو آلة</p>
+                </div>
+                <div class="value">
+                    <div class="value-icon">❤️</div>
+                    <div class="value-title">حب العمل</div>
+                    <p class="value-desc">نحب اللي نسويه، وهالشي يبان في كل قطعة</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section">
+            <div>
+                <h3 class="section-title">ساعات العمل</h3>
+                <ul class="hours-list">
+                    <li class="hours-item"><span>الأحد</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>الإثنين</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>الثلاثاء</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>الأربعاء</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>الخميس</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>الجمعة</span><span class="time">١:٠٠ ظ — ٩:٠٠ م</span></li>
+                    <li class="hours-item"><span>السبت</span><span class="time">٩:٠٠ ص — ٩:٠٠ م</span></li>
+                </ul>
+            </div>
+            <div class="info-block">
+                <h3 class="section-title">معلومات التوصيل</h3>
+                <div class="info-row"><span class="info-label">الحد الأدنى للطلب</span><span class="info-value">٢٠ ر.س</span></div>
+                <div class="info-row"><span class="info-label">رسوم التوصيل</span><span class="info-value">١٠ ر.س</span></div>
+                <div class="info-row"><span class="info-label">توصيل مجاني</span><span class="info-value">للطلبات فوق ٥٠ ر.س</span></div>
+                <div class="info-row"><span class="info-label">وقت التوصيل المتوقع</span><span class="info-value">٣٠ — ٤٥ دقيقة</span></div>
+                <div class="info-row"><span class="info-label">طرق الدفع</span><span class="info-value">نقداً · مدى · Apple Pay · Visa</span></div>
+            </div>
+        </section>
+
+        <div class="cta">
+            <h2>جاهز تطلب؟</h2>
+            <p>اتصل بنا أو اطلب عبر الواتساب — توصيل خلال ٣٠ دقيقة</p>
+            <a href="https://wa.me/966538410763" class="btn btn-primary">📱 اطلب عبر الواتساب</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🍕 بيتزا دلوني</div>
+                    <p class="footer-tagline">بيتزا مخبوزة في فرن حجري — عجينة طازجة كل يوم، جبن حقيقي، وطعم ما تلاقيه غيرنا</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="menu.html">القائمة</a>
+                    <a href="about.html">من نحن</a>
+                    <a href="contact.html">تواصل معنا</a>
+                </div>
+                <div class="footer-col">
+                    <h4>القائمة</h4>
+                    <a href="menu.html#deals">العروض</a>
+                    <a href="menu.html#pizzas">البيتزا</a>
+                    <a href="menu.html#melts">الميلتس</a>
+                    <a href="menu.html#sides">الإضافات</a>
+                </div>
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <a href="tel:0538410763">📞 ٠٥٣ ٨٤١ ٠٧٦٣</a>
+                    <a href="https://wa.me/966538410763">💬 واتساب</a>
+                    <a href="https://maps.google.com/?cid=10766750651210613136">📍 خرائط قوقل</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ٢٠٢٤ بيتزا دلوني — جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

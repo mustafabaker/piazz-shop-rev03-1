@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيتزا دلوني | طعم يفرح قلبك</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..900&family=Space+Grotesk:wght@300..700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #C4501A;
+            --red-light: #D4622A;
+            --green: #3D7A5F;
+            --green-light: #4A9472;
+            --off-white: #F8F6F2;
+            --off-white-deep: #EEEAE4;
+            --ink: #1A1714;
+            --ink-soft: #2A2622;
+            --ash: #6B6560;
+            --ash-light: #9A948E;
+
+            --font-display: 'Fraunces', 'Noto Naskh Arabic', serif;
+            --font-body: 'Space Grotesk', 'Noto Naskh Arabic', sans-serif;
+            --font-arabic: 'Noto Naskh Arabic', serif;
+
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+            --space-12: 48px; --space-16: 64px; --space-20: 80px;
+
+            --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-pill: 100px;
+            --transition: 300ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--off-white);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(26, 23, 20, 0.06);
+            padding: var(--space-4) var(--space-6);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+        .nav-links { display: flex; gap: var(--space-6); }
+        .nav-links a {
+            font-size: 0.875rem; font-weight: 500; color: var(--ash);
+            text-decoration: none; transition: color var(--transition);
+        }
+        .nav-links a:hover { color: var(--red); }
+
+        /* Hero */
+        .hero {
+            padding: calc(var(--space-20) + 60px) var(--space-6) var(--space-16);
+            max-width: 1200px; margin: 0 auto; position: relative;
+        }
+        .hero-logo {
+            width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--ink); margin-bottom: var(--space-8);
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem; font-weight: 500; color: var(--ash);
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: var(--space-4);
+            display: flex; align-items: center; gap: var(--space-3);
+        }
+        .hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--green); }
+        .hero-title { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: var(--space-4); }
+        .hero-title span { color: var(--red); }
+        .hero-tagline { font-size: 1.125rem; color: var(--ash); margin-bottom: var(--space-8); max-width: 500px; line-height: 1.7; }
+
+        .hero-rating {
+            display: flex; align-items: baseline; gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+        .hero-rating-number { font-size: 3.5rem; font-weight: 900; color: var(--red); line-height: 1; }
+        .hero-rating-meta { font-size: 0.875rem; color: var(--ash); }
+        .hero-rating-stars { color: var(--green); font-size: 1rem; letter-spacing: 2px; display: block; margin-bottom: 4px; }
+
+        .hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+            transition: all var(--transition); cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--red); color: white; }
+        .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(196, 80, 26, 0.3); }
+        .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+        .btn-secondary:hover { background: var(--ink); color: white; }
+
+        /* Stats */
+        .stats {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4);
+            text-align: center; padding: var(--space-8) 0;
+            border-top: 1px solid rgba(26, 23, 20, 0.08);
+            border-bottom: 1px solid rgba(26, 23, 20, 0.08);
+            margin: var(--space-10) 0; max-width: 1200px; margin-left: auto; margin-right: auto;
+        }
+        .stat-number { font-size: 1.5rem; font-weight: 800; color: var(--red); }
+        .stat-label { font-size: 0.75rem; color: var(--ash); margin-top: var(--space-1); }
+
+        /* Categories */
+        .categories {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-3);
+            max-width: 1200px; margin: 0 auto var(--space-10);
+        }
+        .cat {
+            text-align: center; padding: var(--space-4) var(--space-2);
+            background: white; border-radius: var(--radius-lg);
+            border: 1px solid rgba(26, 23, 20, 0.04);
+            transition: all var(--transition); cursor: pointer; text-decoration: none; color: var(--ink);
+        }
+        .cat:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26, 23, 20, 0.08); }
+        .cat-icon { font-size: 1.5rem; margin-bottom: var(--space-1); }
+        .cat-name { font-size: 0.8125rem; font-weight: 600; }
+        .cat-count { font-size: 0.6875rem; color: var(--ash-light); }
+
+        /* Section */
+        .section { max-width: 1200px; margin: 0 auto var(--space-10); }
+        .section-title {
+            font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-5);
+            padding-bottom: var(--space-3); border-bottom: 2px solid var(--green);
+            display: inline-block;
+        }
+
+        /* Menu Preview */
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+        .card {
+            background: white; border-radius: var(--radius-lg); overflow: hidden;
+            border: 1px solid rgba(26, 23, 20, 0.06);
+            transition: all var(--transition);
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26, 23, 20, 0.1); }
+        .card-img {
+            height: 100px; background: linear-gradient(135deg, var(--off-white-deep), var(--off-white));
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            position: relative;
+        }
+        .card-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: var(--red); color: white;
+            padding: 2px 8px; border-radius: var(--radius-sm);
+            font-size: 0.625rem; font-weight: 700;
+        }
+        .card-badge.veggie { background: var(--green); }
+        .card-body { padding: var(--space-4); }
+        .card-name { font-family: var(--font-arabic); font-size: 0.9375rem; font-weight: 700; margin-bottom: var(--space-1); }
+        .card-desc { font-size: 0.8125rem; color: var(--ash); margin-bottom: var(--space-3); }
+        .card-price { font-size: 1rem; font-weight: 700; color: var(--red); }
+        .card-original { font-size: 0.75rem; color: var(--ash-light); text-decoration: line-through; margin-right: var(--space-2); }
+
+        /* Reviews */
+        .reviews {
+            background: var(--ink); color: var(--off-white);
+            padding: var(--space-10); border-radius: var(--radius-lg);
+            max-width: 1200px; margin: 0 auto var(--space-10);
+        }
+        .reviews .section-title { color: var(--off-white); border-bottom-color: var(--green); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+        .review { padding: var(--space-5); border: 1px solid rgba(248, 246, 242, 0.1); border-radius: var(--radius-lg); }
+        .review-stars { color: var(--green); font-size: 0.875rem; letter-spacing: 2px; margin-bottom: var(--space-2); }
+        .review-text { font-size: 0.875rem; line-height: 1.7; color: rgba(248, 246, 242, 0.85); margin-bottom: var(--space-3); }
+        .review-author { font-size: 0.8125rem; font-weight: 600; }
+        .review-verified { font-size: 0.6875rem; color: var(--ash-light); }
+
+        /* CTA */
+        .cta { text-align: center; padding: var(--space-10) var(--space-6); max-width: 1200px; margin: 0 auto; }
+        .cta h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: var(--space-3); }
+        .cta p { color: var(--ash); margin-bottom: var(--space-6); }
+
+        /* Footer */
+        .footer {
+            background: var(--ink); color: var(--off-white);
+            padding: var(--space-10) var(--space-6); margin-top: var(--space-10);
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-8); }
+        .footer-brand { font-size: 1.125rem; font-weight: 700; }
+        .footer-tagline { font-size: 0.8125rem; color: var(--ash-light); margin-top: var(--space-2); line-height: 1.6; }
+        .footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ash-light); margin-bottom: var(--space-3); }
+        .footer-col a, .footer-col p { display: block; font-size: 0.8125rem; color: rgba(248, 246, 242, 0.7); margin-bottom: var(--space-2); text-decoration: none; }
+        .footer-col a:hover { color: var(--green); }
+        .footer-bottom { padding-top: var(--space-6); border-top: 1px solid rgba(248, 246, 242, 0.1); font-size: 0.75rem; color: var(--ash-light); text-align: center; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .categories { grid-template-columns: repeat(3, 1fr); }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">🍕 بيتزا دلوني</a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="menu.html">القائمة</a>
+                <a href="about.html">من نحن</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <img src="logo.jpg" alt="شعار بيتزا دلوني" class="hero-logo">
+            <div class="hero-eyebrow">بيتزا مخبوزة في فرن حجري · مكة المكرمة</div>
+            <h1 class="hero-title">بيتزا <span>دلوني</span></h1>
+            <p class="hero-tagline">طعم يفرح قلبك — عجينة طازجة كل يوم، جبن حقيقي، وفرن حجري يعطيها النكهة اللي ما تلاقيها غيرنا</p>
+            
+            <div class="hero-rating">
+                <span class="hero-rating-number">٤٫٦</span>
+                <div class="hero-rating-meta">
+                    <span class="hero-rating-stars">★★★★★</span>
+                    <span>٩٠ تقييم على قوقل</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="https://wa.me/966538410763" class="btn btn-primary">📱 اطلب عبر الواتساب</a>
+                <a href="menu.html" class="btn btn-secondary">شاهد القائمة</a>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div><div class="stat-number">٩٠+</div><div class="stat-label">تقييم على قوقل</div></div>
+            <div><div class="stat-number">٤٫٦</div><div class="stat-label">من ٥ نجوم</div></div>
+            <div><div class="stat-number">٣١</div><div class="stat-label">نوع في القائمة</div></div>
+            <div><div class="stat-number">٣٠</div><div class="stat-label">دقيقة وقت التوصيل</div></div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">القائمة</div>
+            <div class="categories">
+                <a href="menu.html#deals" class="cat"><div class="cat-icon">🔥</div><div class="cat-name">العروض</div><div class="cat-count">٣ عروض</div></a>
+                <a href="menu.html#pizzas" class="cat"><div class="cat-icon">🍕</div><div class="cat-name">البيتزا</div><div class="cat-count">١٦ نوع</div></a>
+                <a href="menu.html#melts" class="cat"><div class="cat-icon">🧀</div><div class="cat-name">الميلتس</div><div class="cat-count">٣ أنواع</div></a>
+                <a href="menu.html#sides" class="cat"><div class="cat-icon">🥗</div><div class="cat-name">الإضافات</div><div class="cat-count">٣ أنواع</div></a>
+                <a href="menu.html#wings" class="cat"><div class="cat-icon">🍗</div><div class="cat-name">الأجنحة</div><div class="cat-count">٣ أنواع</div></a>
+                <a href="menu.html#pastas" class="cat"><div class="cat-icon">🍝</div><div class="cat-name">المكرونة</div><div class="cat-count">٣ أنواع</div></a>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">أشهر الأطباق</div>
+            <div class="menu-grid">
+                <div class="card">
+                    <div class="card-img">🍕<span class="card-badge">الأكثر مبيعاً</span></div>
+                    <div class="card-body">
+                        <div class="card-name">وجبة بيتزا فاخرة</div>
+                        <div class="card-desc">بيتزا فاخرة + إضافتين + مشروب لتر</div>
+                        <div><span class="card-original">٦٥</span><span class="card-price">٤٩ ر.س</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">🔥<span class="card-badge">عرض خاص</span></div>
+                    <div class="card-body">
+                        <div class="card-name">وجبة لافا دجاج</div>
+                        <div class="card-desc">بيتزا لافا دجاج + إضافتين + مشروب</div>
+                        <div><span class="card-original">٤٥</span><span class="card-price">٣٦ ر.س</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">🍗</div>
+                    <div class="card-body">
+                        <div class="card-name">أجنحة دجاج حارة</div>
+                        <div class="card-desc">أجنحة دجاج متبلة بالشطة</div>
+                        <div><span class="card-price">١٨ ر.س</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews">
+            <div class="section-title">ماذا يقول عملاؤنا</div>
+            <div class="reviews-grid">
+                <div class="review">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">أفضل بيتزا في مكة! العجينة طازجة والطعم رائع</p>
+                    <div><span class="review-author">أحمد</span> <span class="review-verified">✓ موثق</span></div>
+                </div>
+                <div class="review">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">خدمة ممتازة وسريعين جداً. البيتزا لذيذة والأسعار معقولة</p>
+                    <div><span class="review-author">فاطمة</span> <span class="review-verified">✓ موثق</span></div>
+                </div>
+                <div class="review">
+                    <div class="review-stars">★★★★☆</div>
+                    <p class="review-text">البيتزا الإيطالية عندهم غير! طعم أصيل</p>
+                    <div><span class="review-author">سارة</span> <span class="review-verified">✓ موثق</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>جاهز تطلب؟</h2>
+            <p>اتصل بنا أو اطلب عبر الواتساب — توصيل خلال ٣٠ دقيقة</p>
+            <a href="https://wa.me/966538410763" class="btn btn-primary">📱 اطلب عبر الواتساب</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🍕 بيتزا دلوني</div>
+                    <p class="footer-tagline">بيتزا مخبوزة في فرن حجري — عجينة طازجة كل يوم، جبن حقيقي، وطعم ما تلاقيه غيرنا</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="menu.html">القائمة</a>
+                    <a href="about.html">من نحن</a>
+                    <a href="contact.html">تواصل معنا</a>
+                </div>
+                <div class="footer-col">
+                    <h4>القائمة</h4>
+                    <a href="menu.html#deals">العروض</a>
+                    <a href="menu.html#pizzas">البيتزا</a>
+                    <a href="menu.html#melts">الميلتس</a>
+                    <a href="menu.html#sides">الإضافات</a>
+                </div>
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <a href="tel:0538410763">📞 ٠٥٣ ٨٤١ ٠٧٦٣</a>
+                    <a href="https://wa.me/966538410763">💬 واتساب</a>
+                    <a href="https://maps.google.com/?cid=10766750651210613136">📍 خرائط قوقل</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ٢٠٢٤ بيتزا دلوني — جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,511 @@
+{
+  "restaurant": {
+    "name": "بيتزا دلوني",
+    "nameEn": "Deluni Pizza",
+    "tagline": "طعم يفرح قلبك",
+    "taglineEn": "Taste that warms your heart",
+    "rating": 4.6,
+    "totalReviews": 90,
+    "phone": "053 841 0763",
+    "whatsapp": "966538410763",
+    "address": "محمد الطيب التونسي، Al Umrah Al Jadidah, Makkah 24416",
+    "addressAr": "العنوان: حي الأُمّراء الجديدة، مكة المكرمة",
+    "googleMaps": "https://maps.google.com/?cid=10766750651210613136",
+    "location": {
+      "lat": 21.4225,
+      "lng": 39.8262
+    }
+  },
+  "hours": {
+    "sunday": { "open": "09:00", "close": "21:00" },
+    "monday": { "open": "09:00", "close": "21:00" },
+    "tuesday": { "open": "09:00", "close": "21:00" },
+    "wednesday": { "open": "09:00", "close": "21:00" },
+    "thursday": { "open": "09:00", "close": "21:00" },
+    "friday": { "open": "13:00", "close": "21:00" },
+    "saturday": { "open": "09:00", "close": "21:00" }
+  },
+  "peakHours": [
+    { "time": "12:00 - 14:00", "label": "وقت الغداء", "level": "high" },
+    { "time": "18:00 - 20:00", "label": "وقت العشاء", "level": "high" },
+    { "time": "09:00 - 11:00", "label": "بداية اليوم", "level": "low" },
+    { "time": "14:00 - 17:00", "label": "بعد الظهر", "level": "medium" }
+  ],
+  "categories": [
+    { "id": "deals", "name": "العروض", "nameEn": "Deals", "icon": "🔥", "color": "#E63946" },
+    { "id": "pizzas", "name": "البيتزا", "nameEn": "Pizzas", "icon": "🍕", "color": "#F4A261" },
+    { "id": "melts", "name": "الميلتس", "nameEn": "Melts", "icon": "🧀", "color": "#E9C46A" },
+    { "id": "sides", "name": "الإضافات", "nameEn": "Sides", "icon": "🥗", "color": "#2A9D8F" },
+    { "id": "wings", "name": "الأجنحة", "nameEn": "Wings", "icon": "🍗", "color": "#E76F51" },
+    { "id": "pastas", "name": "المكرونة", "nameEn": "Pastas", "icon": "🍝", "color": "#264653" }
+  ],
+  "menu": [
+    {
+      "id": "deal1",
+      "category": "deals",
+      "name": "وجبة بيتزا فاخرة",
+      "nameEn": "Premium Pizza Meal",
+      "description": "بيتزا فاخرة + إضافتين + مشروب لتر",
+      "price": 49,
+      "originalPrice": 65,
+      "badge": "الأكثر مبيعاً",
+      "image": "premium-meal.jpg",
+      "available": true
+    },
+    {
+      "id": "deal2",
+      "category": "deals",
+      "name": "وجبة لافا دجاج",
+      "nameEn": "Lava Chicken Meal",
+      "description": "بيتزا لافا دجاج + إضافتين + مشروب",
+      "price": 36,
+      "originalPrice": 45,
+      "badge": "عرض خاص",
+      "image": "lava-chicken-meal.jpg",
+      "available": true
+    },
+    {
+      "id": "deal3",
+      "category": "deals",
+      "name": "وجبة بيتزا مارغريتا",
+      "nameEn": "Margherita Pizza Meal",
+      "description": "بيتزا مارغريتا + إضافتين + مشروب",
+      "price": 25,
+      "originalPrice": 35,
+      "badge": "وفّر 10 ريال",
+      "image": "margherita-meal.jpg",
+      "available": true
+    },
+    {
+      "id": "pizza1",
+      "category": "pizzas",
+      "name": "بيتزا دجاج وفطر",
+      "nameEn": "Chicken & Mushroom Pizza",
+      "description": "بيتزا بالدجاج والفطر الطازج",
+      "price": 18,
+      "originalPrice": null,
+      "image": "chicken-mushroom.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza2",
+      "category": "pizzas",
+      "name": "بيتزا لفه دجاج",
+      "nameEn": "Chicken Roll Pizza",
+      "description": "لفائف دجاج مشوية مع جبن كريمي",
+      "price": 18,
+      "originalPrice": null,
+      "image": "chicken-roll.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza3",
+      "category": "pizzas",
+      "name": "بيتزا دجاج",
+      "nameEn": "Chicken Pizza",
+      "description": "بيتزا بالدجاج المشوي والبهارات",
+      "price": 18,
+      "originalPrice": null,
+      "image": "chicken.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza4",
+      "category": "pizzas",
+      "name": "بيتزا دجاج بالجبن",
+      "nameEn": "Chicken Cheese Pizza",
+      "description": "بيتزا بالدجاج والجبن الذائب",
+      "price": 18,
+      "originalPrice": null,
+      "image": "chicken-cheese.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza5",
+      "category": "pizzas",
+      "name": "بيتزا ديناميت",
+      "nameEn": "Dynamite Pizza",
+      "description": "بيتزا حارة بالدجاج والشطة",
+      "price": 18,
+      "originalPrice": null,
+      "image": "dynamite.jpg",
+      "spicy": true,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza6",
+      "category": "pizzas",
+      "name": "بيتزا بالدجاج والموزاريلا",
+      "nameEn": "Chicken Mozzarella Pizza",
+      "description": "بيتزا بالدجاج وجبن الموزاريلا الطازج",
+      "price": 18,
+      "originalPrice": null,
+      "image": "chicken-mozzarella.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza7",
+      "category": "pizzas",
+      "name": "بيتزا بحرينية",
+      "nameEn": "Bahraini Pizza",
+      "description": "بيتزا باللحمة المفرومة والبهارات",
+      "price": 18,
+      "originalPrice": null,
+      "image": "bahraini.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza8",
+      "category": "pizzas",
+      "name": "فرن بيتزا",
+      "nameEn": "Oven Baked Pizza",
+      "description": "بيتزا تقليدية مخبوزة في الفرن",
+      "price": 18,
+      "originalPrice": null,
+      "image": "oven-pizza.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza9",
+      "category": "pizzas",
+      "name": "بيتزا بيبروني",
+      "nameEn": "Pepperoni Pizza",
+      "description": "بيتزا بالبيبروني الإيطالي والجبن",
+      "price": 25,
+      "originalPrice": null,
+      "image": "pepperoni.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza10",
+      "category": "pizzas",
+      "name": "بيتزا لفه خضار",
+      "nameEn": "Veggie Roll Pizza",
+      "description": "لفائف خضار مشوية مع جبن كريمي",
+      "price": 20,
+      "originalPrice": null,
+      "image": "veggie-roll.jpg",
+      "spicy": false,
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "pizza11",
+      "category": "pizzas",
+      "name": "بيتزا لافا دجاج",
+      "nameEn": "Lava Chicken Pizza",
+      "description": "بيتزا بالدجاج وصلصة اللافا الحارة",
+      "price": 20,
+      "originalPrice": null,
+      "image": "lava-chicken.jpg",
+      "spicy": true,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza12",
+      "category": "pizzas",
+      "name": "بيتزا فرنش بيتزا",
+      "nameEn": "French Pizza",
+      "description": "بيتزا بالدجاج والجبن الفرنشي",
+      "price": 20,
+      "originalPrice": null,
+      "image": "french-pizza.jpg",
+      "spicy": false,
+      "vegetarian": false,
+      "available": true
+    },
+    {
+      "id": "pizza13",
+      "category": "pizzas",
+      "name": "بيتزا خضار",
+      "nameEn": "Veggie Pizza",
+      "description": "بيتزا بالخضار الطازجة والجبن",
+      "price": 20,
+      "originalPrice": null,
+      "image": "veggie.jpg",
+      "spicy": false,
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "pizza14",
+      "category": "pizzas",
+      "name": "بيتزا لبنة",
+      "nameEn": "Labneh Pizza",
+      "description": "بيتزا باللبنة والزيتون والخضار",
+      "price": 20,
+      "originalPrice": null,
+      "image": "labneh.jpg",
+      "spicy": false,
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "pizza15",
+      "category": "pizzas",
+      "name": "بيتزا مارغريتا",
+      "nameEn": "Margherita Pizza",
+      "description": "بيتزا كلاسيكية بالطماطم والموزاريلا والريحان",
+      "price": 20,
+      "originalPrice": null,
+      "image": "margherita.jpg",
+      "spicy": false,
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "pizza16",
+      "category": "pizzas",
+      "name": "بيتزا خضار بالجبن",
+      "nameEn": "Veggie Cheese Pizza",
+      "description": "بيتزا بالخضار والجبن الذائب",
+      "price": 20,
+      "originalPrice": null,
+      "image": "veggie-cheese.jpg",
+      "spicy": false,
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "melt1",
+      "category": "melts",
+      "name": "ميلت دجاج",
+      "nameEn": "Chicken Melt",
+      "description": "ساندويتش مilt بالدجاج والجبن الذائب",
+      "price": 14,
+      "originalPrice": null,
+      "image": "chicken-melt.jpg",
+      "available": true
+    },
+    {
+      "id": "melt2",
+      "category": "melts",
+      "name": "ميلت لحم",
+      "nameEn": "Beef Melt",
+      "description": "ساندويتش مilt باللحمة والجبن الذائب",
+      "price": 16,
+      "originalPrice": null,
+      "image": "beef-melt.jpg",
+      "available": true
+    },
+    {
+      "id": "melt3",
+      "category": "melts",
+      "name": "ميلت جبنة",
+      "nameEn": "Cheese Melt",
+      "description": "ساندويتش مilt بالجبن الذائب فقط",
+      "price": 12,
+      "originalPrice": null,
+      "image": "cheese-melt.jpg",
+      "available": true
+    },
+    {
+      "id": "side1",
+      "category": "sides",
+      "name": "حلقات بصل",
+      "nameEn": "Onion Rings",
+      "description": "حلقات بصل مقلية مقرمشة",
+      "price": 10,
+      "originalPrice": null,
+      "image": "onion-rings.jpg",
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "side2",
+      "category": "sides",
+      "name": "чипсы",
+      "nameEn": "French Fries",
+      "description": "بطاطس مقلية ذهبية",
+      "price": 8,
+      "originalPrice": null,
+      "image": "fries.jpg",
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "side3",
+      "category": "sides",
+      "name": "سلطة",
+      "nameEn": "Salad",
+      "description": "سلطة طازجة بالخضار",
+      "price": 10,
+      "originalPrice": null,
+      "image": "salad.jpg",
+      "vegetarian": true,
+      "available": true
+    },
+    {
+      "id": "wing1",
+      "category": "wings",
+      "name": "أجنحة دجاج حارة",
+      "nameEn": "Spicy Wings",
+      "description": "أجنحة دجاج متبلة بالشطة",
+      "price": 18,
+      "originalPrice": null,
+      "spicy": true,
+      "image": "spicy-wings.jpg",
+      "available": true
+    },
+    {
+      "id": "wing2",
+      "category": "wings",
+      "name": "أجنحة دجاج عسلية",
+      "nameEn": "Honey Wings",
+      "description": "أجنحة دجاج بصلصة العسل",
+      "price": 18,
+      "originalPrice": null,
+      "spicy": false,
+      "image": "honey-wings.jpg",
+      "available": true
+    },
+    {
+      "id": "wing3",
+      "category": "wings",
+      "name": "أجنحة دجاج عادية",
+      "nameEn": "Classic Wings",
+      "description": "أجنحة دجاج مشوية بالبهارات",
+      "price": 16,
+      "originalPrice": null,
+      "spicy": false,
+      "image": "classic-wings.jpg",
+      "available": true
+    },
+    {
+      "id": "pasta1",
+      "category": "pastas",
+      "name": "مكرونة بالدجاج",
+      "nameEn": "Chicken Pasta",
+      "description": "مكرونة مع صلصة الدجاج الإيطالية",
+      "price": 16,
+      "originalPrice": null,
+      "vegetarian": false,
+      "image": "chicken-pasta.jpg",
+      "available": true
+    },
+    {
+      "id": "pasta2",
+      "category": "pastas",
+      "name": "مكرونة بالخضار",
+      "nameEn": "Veggie Pasta",
+      "description": "مكرونة مع الخضار الطازجة والصلصة",
+      "price": 14,
+      "originalPrice": null,
+      "vegetarian": true,
+      "image": "veggie-pasta.jpg",
+      "available": true
+    },
+    {
+      "id": "pasta3",
+      "category": "pastas",
+      "name": "فوتشيني",
+      "nameEn": "Fettuccine",
+      "description": "فوتشيني كريمي بالجبن",
+      "price": 15,
+      "originalPrice": null,
+      "vegetarian": true,
+      "image": "fettuccine.jpg",
+      "available": true
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r1",
+      "name": "أحمد",
+      "rating": 5,
+      "date": "2024-01-15",
+      "text": "أفضل بيتزا في مكة! العجينة طازجة والطعم رائع",
+      "verified": true
+    },
+    {
+      "id": "r2",
+      "name": "فاطمة",
+      "rating": 5,
+      "date": "2024-01-10",
+      "text": "خدمة ممتازة وسريعين جداً. البيتزا لذيذة والأسعار معقولة",
+      "verified": true
+    },
+    {
+      "id": "r3",
+      "name": "محمد",
+      "rating": 4,
+      "date": "2024-01-05",
+      "text": "جربت وجبة بيتزا فاخرة كانت ممتازة. أنصح فيهم بقوة",
+      "verified": true
+    },
+    {
+      "id": "r4",
+      "name": "سارة",
+      "rating": 5,
+      "date": "2023-12-28",
+      "text": "البيتزا الإيطالية عندهم غير! طعم أصيل",
+      "verified": true
+    },
+    {
+      "id": "r5",
+      "name": "خالد",
+      "rating": 4,
+      "date": "2023-12-20",
+      "text": "الأجنحة الحارة لذيذة جداً. المكان نظيف ومرتب",
+      "verified": true
+    }
+  ],
+  "promotions": [
+    {
+      "id": "promo1",
+      "title": "خصم 20%",
+      "description": "خصم 20% على جميع البيتزا",
+      "discount": "20%",
+      "code": "WEEKEND20",
+      "validUntil": "2024-02-29",
+      "active": true
+    },
+    {
+      "id": "promo2",
+      "title": "توصيل مجاني",
+      "description": "توصيل مجاني للطلبات فوق 50 ريال",
+      "discount": "مجاني",
+      "code": "FREESHIP",
+      "validUntil": "2024-03-31",
+      "active": true
+    }
+  ],
+  "socialMedia": {
+    "instagram": "",
+    "twitter": "",
+    "snapchat": "",
+    "tiktok": ""
+  },
+  "paymentMethods": [
+    "نقداً",
+    "مدى",
+    "Apple Pay",
+    "STC Pay",
+    "Visa",
+    "Mastercard"
+  ],
+  "deliveryInfo": {
+    "minOrder": 20,
+    "deliveryFee": 10,
+    "freeDeliveryThreshold": 50,
+    "estimatedTime": "30-45 دقيقة"
+  }
+}

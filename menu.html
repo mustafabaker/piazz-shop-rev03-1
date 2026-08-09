@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القائمة | بيتزا دلوني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300..900&family=Space+Grotesk:wght@300..700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #C4501A;
+            --red-light: #D4622A;
+            --green: #3D7A5F;
+            --green-light: #4A9472;
+            --off-white: #F8F6F2;
+            --off-white-deep: #EEEAE4;
+            --ink: #1A1714;
+            --ink-soft: #2A2622;
+            --ash: #6B6560;
+            --ash-light: #9A948E;
+
+            --font-display: 'Fraunces', 'Noto Naskh Arabic', serif;
+            --font-body: 'Space Grotesk', 'Noto Naskh Arabic', sans-serif;
+            --font-arabic: 'Noto Naskh Arabic', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+            --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+            --space-12: 48px; --space-16: 64px;
+
+            --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; --radius-pill: 100px;
+            --transition: 300ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--off-white);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+
+        /* Navigation */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(248, 246, 242, 0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(26, 23, 20, 0.06);
+            padding: var(--space-4) var(--space-6);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+        .nav-links { display: flex; gap: var(--space-6); }
+        .nav-links a {
+            font-size: 0.875rem; font-weight: 500; color: var(--ash);
+            text-decoration: none; transition: color var(--transition);
+        }
+        .nav-links a:hover { color: var(--red); }
+
+        /* Hero */
+        .hero {
+            padding: calc(var(--space-20) + 60px) var(--space-6) var(--space-10);
+            max-width: 1200px; margin: 0 auto;
+        }
+        .hero-eyebrow {
+            font-size: 0.75rem; font-weight: 500; color: var(--ash);
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: var(--space-4);
+            display: flex; align-items: center; gap: var(--space-3);
+        }
+        .hero-eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--green); }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: var(--space-4); }
+        .hero h1 span { color: var(--red); }
+        .hero-meta { font-size: 0.875rem; color: var(--ash); }
+
+        /* Tabs */
+        .tabs {
+            position: sticky; top: 60px; z-index: 50;
+            background: var(--off-white); border-bottom: 1px solid rgba(26, 23, 20, 0.06);
+            padding: var(--space-4) var(--space-6);
+        }
+        .tabs-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; gap: var(--space-3); overflow-x: auto;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .tabs-inner::-webkit-scrollbar { display: none; }
+        .tab {
+            padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill);
+            font-size: 0.875rem; font-weight: 500; color: var(--ash);
+            background: transparent; border: 1px solid rgba(26, 23, 20, 0.1);
+            cursor: pointer; transition: all var(--transition); white-space: nowrap;
+            text-decoration: none;
+        }
+        .tab:hover, .tab.active { background: var(--red); color: white; border-color: var(--red); }
+
+        /* Menu Grid */
+        .menu-section { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+        .menu-category { margin-bottom: var(--space-10); }
+        .menu-category-title {
+            font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-5);
+            padding-bottom: var(--space-3); border-bottom: 2px solid var(--green);
+            display: inline-flex; align-items: center; gap: var(--space-2);
+        }
+        .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+        .menu-card {
+            background: white; border-radius: var(--radius-lg); overflow: hidden;
+            border: 1px solid rgba(26, 23, 20, 0.06);
+            transition: all var(--transition);
+        }
+        .menu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26, 23, 20, 0.1); }
+        .menu-card-image {
+            height: 120px; background: linear-gradient(135deg, var(--off-white-deep), var(--off-white));
+            display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+            position: relative;
+        }
+        .menu-card-badge {
+            position: absolute; top: 8px; right: 8px;
+            background: var(--red); color: white;
+            padding: 2px 8px; border-radius: var(--radius-sm);
+            font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 700;
+        }
+        .menu-card-badge.veggie { background: var(--green); }
+        .menu-card-badge.spicy { background: #B83A2A; }
+        .menu-card-body { padding: var(--space-5); }
+        .menu-card-name { font-family: var(--font-arabic); font-size: 0.9375rem; font-weight: 700; color: var(--ink); margin-bottom: var(--space-1); }
+        .menu-card-desc { font-size: 0.8125rem; color: var(--ash); margin-bottom: var(--space-4); line-height: 1.5; }
+        .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+        .menu-card-price { font-family: var(--font-mono); font-size: 1.0625rem; font-weight: 700; color: var(--red); }
+        .menu-card-price .currency { font-size: 0.6875rem; color: var(--ash-light); margin-right: 2px; }
+        .menu-card-original { font-size: 0.75rem; color: var(--ash-light); text-decoration: line-through; }
+
+        /* CTA */
+        .cta {
+            text-align: center; padding: var(--space-10) var(--space-6);
+            max-width: 1200px; margin: 0 auto;
+        }
+        .cta h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: var(--space-3); }
+        .cta p { color: var(--ash); margin-bottom: var(--space-6); }
+        .btn {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-3) var(--space-6); border-radius: var(--radius-pill);
+            font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+            transition: all var(--transition); cursor: pointer; border: none;
+        }
+        .btn-primary { background: var(--red); color: white; }
+        .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(196, 80, 26, 0.3); }
+
+        /* Footer */
+        .footer {
+            background: var(--ink); color: var(--off-white);
+            padding: var(--space-10) var(--space-6); margin-top: var(--space-10);
+        }
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-8); }
+        .footer-brand { font-size: 1.125rem; font-weight: 700; }
+        .footer-tagline { font-size: 0.8125rem; color: var(--ash-light); margin-top: var(--space-2); line-height: 1.6; }
+        .footer-col h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ash-light); margin-bottom: var(--space-3); }
+        .footer-col a, .footer-col p { display: block; font-size: 0.8125rem; color: rgba(248, 246, 242, 0.7); margin-bottom: var(--space-2); text-decoration: none; }
+        .footer-col a:hover { color: var(--green); }
+        .footer-bottom { padding-top: var(--space-6); border-top: 1px solid rgba(248, 246, 242, 0.1); font-size: 0.75rem; color: var(--ash-light); text-align: center; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">🍕 بيتزا دلوني</a>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="menu.html">القائمة</a>
+                <a href="about.html">من نحن</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-eyebrow">٣١ طبق · ٦ فئات</div>
+            <h1>القائمة <span>كاملة</span></h1>
+            <p class="hero-meta">جميع الأسعار شاملة الضريبة — توصيل خلال ٣٠-٤٥ دقيقة</p>
+        </section>
+
+        <div class="tabs">
+            <div class="tabs-inner">
+                <a href="#deals" class="tab active">🔥 العروض</a>
+                <a href="#pizzas" class="tab">🍕 البيتزا</a>
+                <a href="#melts" class="tab">🧀 الميلتس</a>
+                <a href="#sides" class="tab">🥗 الإضافات</a>
+                <a href="#wings" class="tab">🍗 الأجنحة</a>
+                <a href="#pastas" class="tab">🍝 المكرونة</a>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-category" id="deals">
+                <h2 class="menu-category-title">🔥 العروض</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍕<span class="menu-card-badge">الأكثر مبيعاً</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">وجبة بيتزا فاخرة</div>
+                            <div class="menu-card-desc">بيتزا فاخرة + إضافتين + مشروب لتر</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-original">٦٥</span>
+                                <span class="menu-card-price">٤٩ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🔥<span class="menu-card-badge">عرض خاص</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">وجبة لافا دجاج</div>
+                            <div class="menu-card-desc">بيتزا لافا دجاج + إضافتين + مشروب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-original">٤٥</span>
+                                <span class="menu-card-price">٣٦ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍕<span class="menu-card-badge veggie">وفّر ١٠ ريال</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">وجبة بيتزا مارغريتا</div>
+                            <div class="menu-card-desc">بيتزا مارغريتا + إضافتين + مشروب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-original">٣٥</span>
+                                <span class="menu-card-price">٢٥ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="pizzas">
+                <h2 class="menu-category-title">🍕 البيتزا</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍄</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا دجاج وفطر</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج والفطر الطازج</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🌯</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا لفه دجاج</div>
+                            <div class="menu-card-desc">لفائف دجاج مشوية مع جبن كريمي</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍗</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا دجاج</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج المشوي والبهارات</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧀</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا دجاج بالجبن</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج والجبن الذائب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">💥<span class="menu-card-badge spicy">حار 🔥</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا ديناميت</div>
+                            <div class="menu-card-desc">بيتزا حارة بالدجاج والشطة</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍕</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا بالدجاج والموزاريلا</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج وجبن الموزاريلا الطازج</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥩</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا بحرينية</div>
+                            <div class="menu-card-desc">بيتزا باللحمة المفرومة والبهارات</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🔥</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">فرن بيتزا</div>
+                            <div class="menu-card-desc">بيتزا تقليدية مخبوزة في الفرن</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍕</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا بيبروني</div>
+                            <div class="menu-card-desc">بيتزا بالبيبروني الإيطالي والجبن</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٥ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥬<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا لفه خضار</div>
+                            <div class="menu-card-desc">لفائف خضار مشوية مع جبن كريمي</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🔥<span class="menu-card-badge spicy">حار</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا لافا دجاج</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج وصلصة اللافا الحارة</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧈</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا فرنش بيتزا</div>
+                            <div class="menu-card-desc">بيتزا بالدجاج والجبن الفرنشي</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥬<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا خضار</div>
+                            <div class="menu-card-desc">بيتزا بالخضار الطازجة والجبن</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🫒<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا لبنة</div>
+                            <div class="menu-card-desc">بيتزا باللبنة والزيتون والخضار</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍅<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا مارغريتا</div>
+                            <div class="menu-card-desc">بيتزا كلاسيكية بالطماطم والموزاريلا والريحان</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧀<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بيتزا خضار بالجبن</div>
+                            <div class="menu-card-desc">بيتزا بالخضار والجبن الذائب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٢٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="melts">
+                <h2 class="menu-category-title">🧀 الميلتس</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧀</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">ميلت دجاج</div>
+                            <div class="menu-card-desc">ساندويتش ميلت بالدجاج والجبن الذائب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٤ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥩</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">ميلت لحم</div>
+                            <div class="menu-card-desc">ساندويتش ميلت باللحمة والجبن الذائب</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٦ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧀</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">ميلت جبنة</div>
+                            <div class="menu-card-desc">ساندويتش ميلت بالجبن الذائب فقط</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٢ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="sides">
+                <h2 class="menu-category-title">🥗 الإضافات</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧅</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">حلقات بصل</div>
+                            <div class="menu-card-desc">حلقات بصل مقلية مقرمشة</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍟</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">بطاطس</div>
+                            <div class="menu-card-desc">بطاطس مقلية ذهبية</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥗</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">سلطة</div>
+                            <div class="menu-card-desc">سلطة طازجة بالخضار</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٠ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="wings">
+                <h2 class="menu-category-title">🍗 الأجنحة</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍗<span class="menu-card-badge spicy">حار 🔥</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">أجنحة دجاج حارة</div>
+                            <div class="menu-card-desc">أجنحة دجاج متبلة بالشطة</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍯</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">أجنحة دجاج عسلية</div>
+                            <div class="menu-card-desc">أجنحة دجاج بصلصة العسل</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٨ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍗</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">أجنحة دجاج عادية</div>
+                            <div class="menu-card-desc">أجنحة دجاج مشوية بالبهارات</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٦ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category" id="pastas">
+                <h2 class="menu-category-title">🍝 المكرونة</h2>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-image">🍝</div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">مكرونة بالدجاج</div>
+                            <div class="menu-card-desc">مكرونة مع صلصة الدجاج الإيطالية</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٦ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🥬<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">مكرونة بالخضار</div>
+                            <div class="menu-card-desc">مكرونة مع الخضار الطازجة والصلصة</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٤ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-image">🧀<span class="menu-card-badge veggie">نباتي</span></div>
+                        <div class="menu-card-body">
+                            <div class="menu-card-name">فوتشيني</div>
+                            <div class="menu-card-desc">فوتشيني كريمي بالجبن</div>
+                            <div class="menu-card-footer">
+                                <span class="menu-card-price">١٥ <span class="currency">ر.س</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <h2>ما تقدر تستنى؟</h2>
+            <p>اتصل الحين أو اطلب واتساب — بنجهز طلبك بسرعة</p>
+            <a href="https://wa.me/966538410763" class="btn btn-primary">📱 اطلب واتساب</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">🍕 بيتزا دلوني</div>
+                    <p class="footer-tagline">بيتزا مخبوزة في فرن حجري — عجينة طازجة كل يوم، جبن حقيقي، وطعم ما تلاقيه غيرنا</p>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط سريعة</h4>
+                    <a href="index.html">الرئيسية</a>
+                    <a href="menu.html">القائمة</a>
+                    <a href="about.html">من نحن</a>
+                    <a href="contact.html">تواصل معنا</a>
+                </div>
+                <div class="footer-col">
+                    <h4>القائمة</h4>
+                    <a href="menu.html#deals">العروض</a>
+                    <a href="menu.html#pizzas">البيتزا</a>
+                    <a href="menu.html#melts">الميلتس</a>
+                    <a href="menu.html#sides">الإضافات</a>
+                </div>
+                <div class="footer-col">
+                    <h4>تواصل معنا</h4>
+                    <a href="tel:0538410763">📞 ٠٥٣ ٨٤١ ٠٧٦٣</a>
+                    <a href="https://wa.me/966538410763">💬 واتساب</a>
+                    <a href="https://maps.google.com/?cid=10766750651210613136">📍 خرائط قوقل</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ٢٠٢٤ بيتزا دلوني — جميع الحقوق محفوظة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab active state on scroll
+        const tabs = document.querySelectorAll('.tab');
+        const categories = document.querySelectorAll('.menu-category');
+        
+        function updateActiveTab() {
+            let current = '';
+            categories.forEach(cat => {
+                const rect = cat.getBoundingClientRect();
+                if (rect.top <= 150) current = cat.id;
+            });
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('href') === '#' + current) tab.classList.add('active');
+            });
+        }
+        
+        window.addEventListener('scroll', updateActiveTab);
+        
+        // Smooth scroll for tabs
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(tab.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
